@@ -9,8 +9,10 @@ import * as environments from "../../../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../../../errors/index.js";
 import * as MyOrganization from "../../../../../index.js";
+import { DirectoryProvisioningClient } from "../resources/directoryProvisioning/client/Client.js";
 import { DomainsClient } from "../resources/domains/client/Client.js";
 import { ProvisioningClient } from "../resources/provisioning/client/Client.js";
+import { TestsClient } from "../resources/tests/client/Client.js";
 
 export declare namespace IdentityProvidersClient {
     export type Options = BaseClientOptions;
@@ -22,6 +24,8 @@ export class IdentityProvidersClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<IdentityProvidersClient.Options>;
     protected _domains: DomainsClient | undefined;
     protected _provisioning: ProvisioningClient | undefined;
+    protected _directoryProvisioning: DirectoryProvisioningClient | undefined;
+    protected _tests: TestsClient | undefined;
 
     constructor(options: IdentityProvidersClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -33,6 +37,14 @@ export class IdentityProvidersClient {
 
     public get provisioning(): ProvisioningClient {
         return (this._provisioning ??= new ProvisioningClient(this._options));
+    }
+
+    public get directoryProvisioning(): DirectoryProvisioningClient {
+        return (this._directoryProvisioning ??= new DirectoryProvisioningClient(this._options));
+    }
+
+    public get tests(): TestsClient {
+        return (this._tests ??= new TestsClient(this._options));
     }
 
     /**

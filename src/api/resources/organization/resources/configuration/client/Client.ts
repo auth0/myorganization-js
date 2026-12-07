@@ -8,6 +8,8 @@ import * as environments from "../../../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../../../errors/index.js";
 import * as MyOrganization from "../../../../../index.js";
+import { IdentityProviderInstructionsClient } from "../resources/identityProviderInstructions/client/Client.js";
+import { IdentityProviderProvisioningInstructionsClient } from "../resources/identityProviderProvisioningInstructions/client/Client.js";
 import { IdentityProvidersClient } from "../resources/identityProviders/client/Client.js";
 
 export declare namespace ConfigurationClient {
@@ -19,6 +21,8 @@ export declare namespace ConfigurationClient {
 export class ConfigurationClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ConfigurationClient.Options>;
     protected _identityProviders: IdentityProvidersClient | undefined;
+    protected _identityProviderInstructions: IdentityProviderInstructionsClient | undefined;
+    protected _identityProviderProvisioningInstructions: IdentityProviderProvisioningInstructionsClient | undefined;
 
     constructor(options: ConfigurationClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -26,6 +30,16 @@ export class ConfigurationClient {
 
     public get identityProviders(): IdentityProvidersClient {
         return (this._identityProviders ??= new IdentityProvidersClient(this._options));
+    }
+
+    public get identityProviderInstructions(): IdentityProviderInstructionsClient {
+        return (this._identityProviderInstructions ??= new IdentityProviderInstructionsClient(this._options));
+    }
+
+    public get identityProviderProvisioningInstructions(): IdentityProviderProvisioningInstructionsClient {
+        return (this._identityProviderProvisioningInstructions ??= new IdentityProviderProvisioningInstructionsClient(
+            this._options,
+        ));
     }
 
     /**
