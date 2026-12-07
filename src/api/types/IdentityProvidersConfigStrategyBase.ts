@@ -10,4 +10,5 @@ export interface IdentityProvidersConfigStrategyBase {
     enabled_features: MyOrganization.IdentityProvidersConfigEnabledFeaturesEnum[];
     provisioning_methods: MyOrganization.IdentityProvidersConfigProvisioningMethodsEnum[];
     provisioning?: (MyOrganization.IdentityProvidersConfigProvisioningConfiguration | null) | undefined;
+    user_attributes?: MyOrganization.IdentityProvidersConfigUserAttributes | undefined;
 }

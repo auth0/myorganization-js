@@ -40,6 +40,18 @@ export interface ListOrganizationDomainsRequestParameters {
  */
 export interface CreateOrganizationDomainRequestContent {
     domain: MyOrganization.OrgDomainName;
+    use_for_organization_discovery?: MyOrganization.OrgDomainUseForOrganizationDiscovery;
+}
+
+/**
+ * @example
+ *     {
+ *         use_for_organization_discovery: true
+ *     }
+ */
+export interface UpdateOrganizationDomainRequestContent {
+    /** Whether the domain is used for organization discovery. Must be one of the `allowed_values` configured in the Organization Template. */
+    use_for_organization_discovery: boolean;
 }
 
 /**
@@ -201,11 +213,44 @@ export interface ListRolesRequestParameters {
 /**
  * @example
  *     {
+ *         locale: "en"
+ *     }
+ */
+export interface GetIdentityProviderInstructionsRequestParameters {
+    /** The language the instructions should be returned in. Defaults to `en`. If instructions have not yet been translated into the requested locale, `en` is returned. */
+    locale?: MyOrganization.IdpInstructionsLocaleEnum | null;
+}
+
+/**
+ * @example
+ *     {
+ *         locale: "en"
+ *     }
+ */
+export interface GetIdentityProviderProvisioningInstructionsRequestParameters {
+    /** The language the instructions should be returned in. Defaults to `en`. If instructions have not yet been translated into the requested locale, `en` is returned. */
+    locale?: MyOrganization.IdpInstructionsLocaleEnum | null;
+}
+
+/**
+ * @example
+ *     {
  *         domain: "my-domain.com"
  *     }
  */
 export interface CreateIdpDomainRequestContent {
     domain: MyOrganization.OrgDomainName;
+}
+
+/**
+ * @example
+ *     {
+ *         synchronize_automatically: true
+ *     }
+ */
+export interface UpdateDirectoryProvisioningRequestContent {
+    /** Enable or disable periodic automatic synchronization. */
+    synchronize_automatically?: boolean;
 }
 
 /**
