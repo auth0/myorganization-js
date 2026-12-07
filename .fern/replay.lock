@@ -30,7 +30,13 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-typescript-sdk: 3.107.6
-current_generation: ab88231952a38686bda11a87275477bb05d548c1
+  - commit_sha: 4bf91ad1efacd7f6623038dfacda4b7a2d153a2c
+    tree_hash: 268d4e827a21147ed12f05ccc90bcd5a4e729ed0
+    timestamp: 2026-12-07T12:27:37.616Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: 3.107.6
+current_generation: 4bf91ad1efacd7f6623038dfacda4b7a2d153a2c
 patches:
   - id: patch-dde04d2d
     content_hash: sha256:94f4832455841b84de00d0f433978f9fe672c87dd5de2e8dfe5d2f3e7a23e4de
@@ -671,4 +677,164 @@ patches:
         }
       src/version.ts: |
         export const SDK_VERSION = "2.1.0";
+    status: unresolved
+  - id: patch-bd90c03f
+    content_hash: sha256:df6d8574219da2c2488928eee6725da91a92cca44a403f4eb2801d3aba92df6f
+    original_commit: bd90c03f43b04e6eea2425680d6110a339904350
+    original_message: Release v2.2.0 (#73)
+    original_author: Kunal Dawar <35455566+developerkunal@users.noreply.github.com>
+    base_generation: 0064abbe72e49c2af2a1e2cb8e599b6635d696f5
+    files:
+      - package.json
+      - src/version.ts
+    patch_content: |
+      diff --git a/package.json b/package.json
+      index 58da08f..62c084b 100644
+      --- a/package.json
+      +++ b/package.json
+      @@ -1,6 +1,6 @@
+       {
+           "name": "@auth0/myorganization-js",
+      -    "version": "2.1.0",
+      +    "version": "2.2.0",
+           "private": false,
+           "repository": {
+               "type": "git",
+      diff --git a/src/version.ts b/src/version.ts
+      index 58b4ee6..13d9985 100644
+      --- a/src/version.ts
+      +++ b/src/version.ts
+      @@ -1 +1 @@
+      -export const SDK_VERSION = "2.1.0";
+      +export const SDK_VERSION = "2.2.0";
+    theirs_snapshot:
+      package.json: |
+        {
+            "name": "@auth0/myorganization-js",
+            "version": "2.2.0",
+            "private": false,
+            "repository": {
+                "type": "git",
+                "url": "git+https://github.com/auth0/myorganization-js.git"
+            },
+            "license": "Apache-2.0",
+            "type": "commonjs",
+            "main": "./dist/cjs/index.js",
+            "module": "./dist/esm/index.mjs",
+            "types": "./dist/cjs/index.d.ts",
+            "exports": {
+                ".": {
+                    "import": {
+                        "types": "./dist/esm/index.d.mts",
+                        "default": "./dist/esm/index.mjs"
+                    },
+                    "require": {
+                        "types": "./dist/cjs/index.d.ts",
+                        "default": "./dist/cjs/index.js"
+                    },
+                    "default": "./dist/cjs/index.js"
+                },
+                "./package.json": "./package.json",
+                "./server": {
+                    "types": "./dist/cjs/server.d.ts",
+                    "import": {
+                        "types": "./dist/esm/server.d.mts",
+                        "default": "./dist/esm/server.mjs"
+                    },
+                    "require": {
+                        "types": "./dist/cjs/server.d.ts",
+                        "default": "./dist/cjs/server.js"
+                    },
+                    "default": "./dist/cjs/server.js"
+                }
+            },
+            "files": [
+                "NOTICE",
+                "dist",
+                "reference.md",
+                "README.md",
+                "LICENSE"
+            ],
+            "scripts": {
+                "format": "prettier . --write --ignore-unknown",
+                "format:check": "prettier . --check --ignore-unknown",
+                "lint": "eslint .",
+                "lint:fix": "eslint . --fix",
+                "check": "pnpm format:check",
+                "check:fix": "pnpm format",
+                "build": "pnpm build:cjs && pnpm build:esm",
+                "build:cjs": "tsc --project ./tsconfig.cjs.json",
+                "build:esm": "tsc --project ./tsconfig.esm.json && node scripts/rename-to-esm-files.js dist/esm",
+                "test": "vitest",
+                "test:unit": "vitest --project unit",
+                "test:wire": "vitest --project wire",
+                "docs": "typedoc",
+                "docs:watch": "typedoc --watch",
+                "lint:package": "publint --pack pnpm",
+                "prepare": "husky"
+            },
+            "dependencies": {
+                "@auth0/auth0-auth-js": "^1.1.0"
+            },
+            "devDependencies": {
+                "webpack": "^5.105.4",
+                "ts-loader": "^9.5.4",
+                "vitest": "^4.1.1",
+                "msw": "2.11.2",
+                "@types/node": "^22.0.0",
+                "typescript": "~5.9.3",
+                "prettier": "3.8.1",
+                "typedoc": "^0.28.13",
+                "typedoc-plugin-missing-exports": "^4.1.0",
+                "husky": "^9.1.7",
+                "lint-staged": "^16.2.4",
+                "@eslint/js": "^9.37.0",
+                "eslint": "^9.37.0",
+                "typescript-eslint": "^8.46.1",
+                "publint": "^0.3.15"
+            },
+            "browser": {
+                "fs": false,
+                "os": false,
+                "path": false,
+                "stream": false,
+                "crypto": false
+            },
+            "packageManager": "pnpm@10.33.0",
+            "engines": {
+                "node": ">=20.0.0"
+            },
+            "sideEffects": false,
+            "description": "Auth0 SDK for JavaScript/TypeScript to manage organizations, members, roles, and identity providers",
+            "author": "Auth0",
+            "keywords": [
+                "auth0",
+                "authentication",
+                "authorization",
+                "organizations",
+                "identity",
+                "auth",
+                "sdk",
+                "typescript",
+                "javascript"
+            ],
+            "homepage": "https://github.com/auth0/myorganization-js#readme",
+            "bugs": {
+                "url": "https://github.com/auth0/myorganization-js/issues"
+            },
+            "publishConfig": {
+                "access": "public"
+            },
+            "lint-staged": {
+                "*.{js,jsx,ts,tsx}": [
+                    "eslint --fix",
+                    "prettier --write"
+                ],
+                "*.{json,css,md}": [
+                    "prettier --write"
+                ]
+            }
+        }
+      src/version.ts: |
+        export const SDK_VERSION = "2.2.0";
     status: unresolved
