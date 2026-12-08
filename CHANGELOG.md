@@ -1,5 +1,19 @@
 # Change Log
 
+## [v2.3.0](https://github.com/auth0/myorganization-js/tree/v2.3.0) (2026-12-08)
+
+[Full Changelog](https://github.com/auth0/myorganization-js/compare/v2.2.0...v2.3.0)
+
+**Added**
+
+- Added `client.organization.delete()` to permanently delete the Organization (`DELETE /`, scope `delete:my_org:organizations`) [\#75](https://github.com/auth0/myorganization-js/pull/75)
+- Added `client.organization.domains.update(domain_id, { use_for_organization_discovery })` to update a domain. Only `use_for_organization_discovery` can be changed, and the value must be one of the `allowed_values` from the Organization Template [\#75](https://github.com/auth0/myorganization-js/pull/75)
+- Added `client.organization.identityProviders.directoryProvisioning` with `get`, `create`, `update`, `delete`, and `verify` to manage Google Workspace directory provisioning. `update` accepts `synchronize_automatically` to turn periodic automatic synchronization on or off [\#75](https://github.com/auth0/myorganization-js/pull/75)
+- Added `client.organization.identityProviders.tests` with `create` and `get` to start an identity provider test and poll for its result [\#75](https://github.com/auth0/myorganization-js/pull/75)
+- Added `client.organization.configuration.identityProviderInstructions.get()` and `client.organization.configuration.identityProviderProvisioningInstructions.get()` to retrieve setup instructions for identity providers and user provisioning. Both accept an optional `locale` (defaults to `en`) [\#75](https://github.com/auth0/myorganization-js/pull/75)
+- Added `use_for_organization_discovery` on `OrgDomain` and as an optional field on `CreateOrganizationDomainRequestContent`, and `OrgUseForOrganizationDiscoveryConfig` (`default_value`, `allowed_values`) on the Organization Template configuration [\#75](https://github.com/auth0/myorganization-js/pull/75)
+- Added `user_attributes` on the `configuration.identityProviders.get()` strategies when a User Attribute Profile is configured [\#75](https://github.com/auth0/myorganization-js/pull/75)
+
 ## [v2.2.0](https://github.com/auth0/myorganization-js/tree/v2.2.0) (2026-11-16)
 
 [Full Changelog](https://github.com/auth0/myorganization-js/compare/v2.1.0...v2.2.0)
